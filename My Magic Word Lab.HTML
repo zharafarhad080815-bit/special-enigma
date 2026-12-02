@@ -1,0 +1,110 @@
+<!--You will build a My Magic Word Lab page with four Bootstrap cards — one for each topic. The first card reveals the types of a score, a name, and a game-over flag using typeof. The second card lets you type a number and convert it to a string or back to a number using String() and Number(). The third card lets you search for and replace any word in a sentence using search() and replace(). The fourth card lets you divide 100 by any input and safely catches mistakes using try/catch.-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Magic Word Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Internal CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Light background color */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        h1 {
+            font-size: 3em; /* Large heading */
+            text-align: center;
+            margin-top: 20px;
+        }
+        .card {
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Magic Word Lab</h1>
+    <div class="card">
+        <h2>Type of Variables</h2>
+        <button class="btn btn-primary" onclick="showTypes()">Show Types</button>
+        <div id="typesOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Convert Number and String</h2>
+        <input type="text" id="numberInput" placeholder="Enter a number">
+        <button class="btn btn-primary" onclick="convertToString()">Convert to String</button>
+        <button class="btn btn-secondary" onclick="convertToNumber()">Convert to Number</button>
+        <div id="conversionOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Search and Replace</h2>
+        <input type="text" id="sentenceInput" placeholder="Enter a sentence">
+        <input type="text" id="searchWord" placeholder="Word to search">
+        <input type="text" id="replaceWord" placeholder="Word to replace with">
+        <button class="btn btn-primary" onclick="searchAndReplace()">Search and Replace</button>
+        <div id="searchReplaceOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Divide 100 by Input</h2>
+        <input type="text" id="divideInput" placeholder="Enter a number">
+        <button class="btn btn-primary" onclick="divideByInput()">Divide 100</button>
+        <div id="divisionOutput"></div>
+    </div>
+
+    <script>
+        function showTypes() {
+            const score = 100;
+            const name = "Magic Word";
+            const gameOver = false;
+            const output = `
+                Score: ${score} (Type: ${typeof score})<br>
+                Name: ${name} (Type: ${typeof name})<br>
+                Game Over: ${gameOver} (Type: ${typeof gameOver})
+            `;
+            document.getElementById('typesOutput').innerHTML = output;
+        }
+
+        function convertToString() {
+            const num = document.getElementById('numberInput').value;
+            const str = String(num);
+            document.getElementById('conversionOutput').innerHTML = `Converted to String: "${str}" (Type: ${typeof str})`;
+        }
+
+        function convertToNumber() {
+            const str = document.getElementById('numberInput').value;
+            const num = Number(str);
+            document.getElementById('conversionOutput').innerHTML = `Converted to Number: ${num} (Type: ${typeof num})`;
+        }
+        function searchAndReplace() {
+            const sentence = document.getElementById('sentenceInput').value;
+            const searchWord = document.getElementById('searchWord').value;
+            const replaceWord = document.getElementById('replaceWord').value;
+            const newSentence = sentence.replace(searchWord, replaceWord);
+            document.getElementById('searchReplaceOutput').innerHTML = `New Sentence: "${newSentence}"`;
+        }
+        function divideByInput() {
+            const input = document.getElementById('divideInput').value;
+            try {
+                const result = 100 / Number(input);
+                if (isNaN(result)) throw new Error("Invalid input");
+                document.getElementById('divisionOutput').innerHTML = `Result: ${result}`;
+            } catch (error) {
+                document.getElementById('divisionOutput').innerHTML = `Error: ${error.message}`;
+            }
+        }
+        </script>
+    </body>
+</html>
